@@ -28,6 +28,7 @@ pal <- list(
   green_dark = "#1F5A3A",
   purple     = "#6B3F87",
   gold       = "#8A5A12",  # 5.6:1 on white -- passes AA for small text
+  gold_dark  = "#6E4710",  # hover state for gold CTAs
   muted      = "#6B625A",
   danger     = "#A6402E"   # warm brick red, on-brand with the rest of the palette
 )
@@ -196,9 +197,34 @@ app_css <- sprintf("
   .hero h1 { font-weight: 700; margin: 0 0 .35rem 0; line-height: 1.15; }
   .hero .kicker { text-transform: uppercase; letter-spacing: .14em;
     font-size: .72rem; opacity: .92; margin-bottom: .6rem; }
-  .hero p { margin: 0; max-width: 62ch; opacity: .96; }
-  .hero .memorial { margin-top: 1rem; padding-top: .9rem;
-    border-top: 1px solid rgba(255,255,255,.35); font-size: .92rem; }
+  .hero p { margin: 0; max-width: 75ch; opacity: .96; }
+  .hero .memorial {
+    margin-top: 1.1rem; padding: .9rem 1.1rem;
+    background: rgba(255,255,255,.14); border-radius: 10px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; flex-wrap: wrap; font-size: .92rem;
+  }
+  .hero .memorial p { margin: 0; opacity: .96; flex: 1 1 22rem; }
+  .donate-btn {
+    display: inline-flex; align-items: center; gap: .45rem; flex: 0 0 auto;
+    padding: .6rem 1.4rem; white-space: nowrap;
+    background: %s; color: #FFFFFF !important; font-weight: 700;
+    border-radius: 999px; text-decoration: none !important;
+    letter-spacing: .02em; box-shadow: 0 2px 6px rgba(0,0,0,.2);
+    transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+  }
+  .donate-btn:hover {
+    background: %s; transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,.28);
+  }
+  .navbar .nav-donate-item { display: flex; align-items: center; margin-left: .25rem; }
+  .donate-btn-nav {
+    display: inline-block; background: %s !important; color: #FFFFFF !important;
+    font-weight: 700; border: none; border-radius: 999px;
+    padding: .38rem 1.1rem !important; line-height: 1.4;
+    text-decoration: none !important; transition: background-color .12s ease;
+  }
+  .donate-btn-nav:hover { background: %s !important; color: #FFFFFF !important; }
   .cmp-card {
     background: %s; border-radius: 10px; padding: .9rem 1.1rem;
     margin-bottom: .8rem; box-shadow: 0 1px 3px rgba(0,0,0,.07);
@@ -216,8 +242,9 @@ app_css <- sprintf("
   .assumption-note { font-size: .82rem; color: %s; font-style: italic; }
   .card { border-color: #E9E0D2; }
   h4 { font-weight: 700; margin-top: .2rem; }
-", pal$cream, pal$ink, pal$green_dark, pal$purple, pal$card,
-   pal$green_dark, pal$muted, pal$muted)
+", pal$cream, pal$ink, pal$green_dark, pal$purple,
+   pal$gold, pal$gold_dark, pal$gold, pal$gold_dark,
+   pal$card, pal$green_dark, pal$muted, pal$muted)
 
 ui <- page_navbar(
   title = "Imagination Library: A Legacy in Numbers",
@@ -260,14 +287,18 @@ ui <- page_navbar(
       )),
       div(
         class = "memorial",
-        HTML(paste0(
+        p(HTML(paste0(
           "Dolly Parton died on August 25, 2026, at the age of 80. ",
           "By that day the program had delivered <strong>", fmt(TOTAL_BOOKS),
           "</strong> books. Dollywood has asked that those wishing to honor her ",
-          "<a href='https://donate.imaginationlibrary.com/' target='_blank' ",
-          "rel='noopener' style='color:#FFF;text-decoration:underline'>donate to the ",
-          "Imagination Library</a>."
-        ))
+          "make a gift in her memory."
+        ))),
+        tags$a(
+          class = "donate-btn",
+          href = "https://donate.imaginationlibrary.com/",
+          target = "_blank", rel = "noopener",
+          HTML("&#10084; Donate to the Imagination Library")
+        )
       )
     )
   ),
@@ -505,7 +536,9 @@ ui <- page_navbar(
 
   nav_spacer(),
   nav_item(
+    class = "nav-donate-item",
     tags$a(
+      class = "donate-btn-nav",
       "Donate", href = "https://donate.imaginationlibrary.com/",
       target = "_blank", rel = "noopener"
     )
