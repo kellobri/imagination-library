@@ -253,9 +253,9 @@ ui <- page_navbar(
       div(class = "kicker", paste(FOUNDED, "-", LAST_YEAR)),
       h1(paste0("A book in the mail, every month, for ", PROGRAM_YRS, " years")),
       p(paste0(
-        "Dolly Parton said she preferred to be known as 'the book lady' ",
-        "because of her childhood literacy program, Dolly Parton's Imagination Library. ",
-        "It mails one free, age-appropriate book each month to any registered child from birth ",
+        "Dolly Parton said she preferred to be known as 'the book lady'. ",
+        "She stated that hearing children call her this name made her father proudest, even more than her music career. ",
+        "Dolly Parton's Imagination Library mails one free, age-appropriate book each month to any registered child from birth ",
         "until they start kindergarten, regardless of family income. "
       )),
       div(
